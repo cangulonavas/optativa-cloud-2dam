@@ -34,8 +34,8 @@ nav:
       - "Capa de base de datos": "ud05/ud5.md"
       - "Actividad 13. Base de datos con acceso público": "ud05/actividad13.md"
       - "Actividad 14. Base de datos privada": "ud05/actividad14.md"
-#      - "Práctica 3. Clúster de Base de Datos Aurora": "ud05/bdpractica03.md"
-#      - "Práctica 4. Base de datos NoSQL": "ud05/bdpractica04.md"
+      - "Actividad 15. Clúster de Base de Datos Aurora": "ud05/actividad15.md"
+      - "Actividad 16. Base de datos NoSQL": "ud05/actividad16.md"
 #  - "UD06. Microservicios y arquitectura sin servidor":
 #      - "Microservicios y arquitectura sin servidor": "ud06/ud06.md"
 #      - "Práctica 1. Hello Lambda!": "ud06/practica1.md"

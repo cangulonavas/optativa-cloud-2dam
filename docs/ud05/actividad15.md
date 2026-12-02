@@ -1,4 +1,4 @@
-# Despliegue de un Clúster de Aurora
+# Actividad 15. Despliegue de un Clúster de Aurora
 
 ## Objetivo de la práctica
 

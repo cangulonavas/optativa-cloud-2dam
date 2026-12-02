@@ -1,4 +1,4 @@
-# Bases de Datos NoSQL
+# Activdad 16. Bases de Datos NoSQL
 
 ## Objetivo de la práctica
 
