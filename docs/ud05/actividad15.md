@@ -68,13 +68,10 @@ ___
 - En disponibilidad y durabilidad seleccionamos la opción de **creación de un nodo de lectura en una AZ diferente**. De esta manera, haremos un despliegue MultiAZ. Tendremos una instancia de lectura en otra zona de disponibilidad (AZ), lo cual nos permite tener alta disponibilidad y una conmutación por error alta. Es decir, si falla la instancia principal, esta réplica ocupará su lugar en un tiempo reducido.
 - Por simplificar, en conectividad selecionamos que **No se conecte a una EC2**. Ya sabemos que esto no es lo recomendable, pues no es seguro dejar expuesto el accedo a la base de datos desde Internet.
 - Activamos la opción **Sí de Acceso Público** (insistimos en la peligrosidad de esta opción) y le ponemos nombre al nuevo grupo de seguridad: **grupo-seguridad-acceso-aurora**
+
 - Desactivamos la **Monitorización mejorada** (por tema de permisos también).
 - Creamos la base de datos.
 - Ignoramos el mensaje de instalar Complementos sugeridos y esperamos a que se cree nuestro clúster Aurora.
-
-
-!!! warning "Atención"
-    Cuando hemos creado el grupo de seguridad, si no modificamos nada, por defecto AWS permite el acceso a la BBDD desde una **única IP**. Esto es importante tenerlo en cuenta. Si luego intentamos acceder desde otro equipo, o desde el mismo pero en otra red **(cambia nuestra IP Pública)**, no podremos conectarnos.
 
 <br>
 ___
@@ -106,6 +103,23 @@ ___
 ___
 
 ### Acceso a la Base de Datos
+
+!!! warning "Atención"
+    Cuando hemos creado el grupo de seguridad, si no modificamos nada, por defecto AWS permite el acceso a la BBDD desde una **única IP**. Esto es importante tenerlo en cuenta. Si luego intentamos acceder desde otro equipo, o desde el mismo pero en otra red **(cambia nuestra IP Pública)**, no podremos conectarnos.
+
+    **Si no consigues conectar** desde tu cliente `mysql` deberás añadir una regla de entrada que permita la conexión desde cualquier cliente:
+
+    1. Edita el grupo de seguridad asignado a tu **writer**.
+
+    2. Dentro de `Editar reglas de entrada` haz clic en el botón `Añadir regla` en la parte inferior izquierda.
+
+    3. En la nueva fila que aparece abajo del todo, configura los campos así:
+
+	- **Tipo** → Selecciona `MYSQL/Aurora` (automáticamente pondrá TCP y puerto 3306).
+
+	- **Fuente** → Selecciona `Anywhere-IPv4` (que rellenará automáticamente 0.0.0.0/0).
+
+    4. Haz clic en el botón naranja `Guardar reglas`.
 
 3.- Copia el endpoint escritor del cluster y accede a él desde tu máquina local mediante `mysql`.
 
